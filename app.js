@@ -8,6 +8,8 @@ const path = require('path')
 const env = require("dotenv")
 env.config()
 
+const PORT = process.env.PORT || 3000
+
 const router_main = require('./routers/rou-main')
 
 const db = require('./handlers/connectDb')
@@ -46,5 +48,7 @@ Promise.all([
     app.use((req, res) => {
         renderErrorPage(res, 404, "No page found.")
     })
-    app.listen(3000)
+    app.listen(PORT, () => {
+        console.log(`Server is running on port ${PORT}`)
+    })
 })
