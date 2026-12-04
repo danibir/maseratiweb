@@ -4,9 +4,7 @@
     <title><%= metatitle %></title>
 </head>
 <body>
-    <% console.log(fMessages)%>
     <% for (fMessage of fMessages) { %>
-        <% console.log(fMessage) %>
         <%- include('./fmessage', { fMessage }) %>
     <% } %>
     <%- include('./nav') %>

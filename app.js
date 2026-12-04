@@ -1,6 +1,4 @@
-console.log()
 console.log('/// STARTING SERVER ///')
-console.log()
 //variables
 
 const express = require('express')
@@ -29,7 +27,8 @@ app.set('view engine', 'ejs')
 
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.urlencoded({ extended: true }))
-app.use(morgan('dev'))
+if ((process.env.DEBUG || 0) == 1)
+    app.use(morgan('dev'))
 app.use(cookieParser())
 app.use(setLocals)
 
@@ -74,9 +73,7 @@ Promise.all([
     app.listen(PORT, () => {
         console.log(`Server is running on port ${PORT}`)
         console.log(`Server IPs: `, getServerIPs())
-
-        console.log()
+        console.log(`Debug status: ${process.env.DEBUG || 0}`)
         console.log('/// Listening... ///')
-        console.log("")
     })
 })

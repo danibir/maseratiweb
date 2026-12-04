@@ -1,3 +1,5 @@
+const debugLog = require('../handlers/debugLog')
+
 function addFlashCookie(req, res, message, type = 'undefined') {
     let oldPayload = readFlash(req)
     const addition = { message, type }
@@ -12,17 +14,17 @@ function addFlashCookie(req, res, message, type = 'undefined') {
 }
 
 function readFlash(req) {
-    console.log('req.cookies:', req.cookies)
+    debugLog('req.cookies:', req.cookies)
     if (!(req.cookies?.flash)) {
-        console.log('no cookie')
+        debugLog('no cookie')
         return []
     }
     try {
         const data = JSON.parse(req.cookies.flash)
-        console.log('cookie')
+        debugLog('cookie')
         return Array.isArray(data) ? data : [data]
     } catch {
-        console.log('broken cookie')
+        debugLog('broken cookie')
         return [{
             message: req.cookies.flash,
             type: 'broken'

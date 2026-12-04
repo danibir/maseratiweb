@@ -1,4 +1,5 @@
 const flash = require('../utils/flash')
+const debugLog = require('./debugLog')
 
 function renderView (req, res, view, para={}) {
     const localMessages = Array.isArray(res.locals.fMessages)
@@ -14,7 +15,7 @@ function renderView (req, res, view, para={}) {
     const fMessages = [...new Map(fArr.map(u => [u.message, u])).values()]
     
     const obj = {...para, fMessages}
-    console.log([obj, view])
+    debugLog([obj, view])
     res.render(view, obj)
 }
 
