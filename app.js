@@ -9,7 +9,6 @@ const cookieParser = require('cookie-parser')
 const os = require('os')
 const path = require('path')
 const env = require("dotenv")
-const { execSync } = require("child_process");
 env.config()
 
 const PORT = process.env.PORT || 3000
@@ -35,8 +34,8 @@ app.use(cookieParser())
 app.use(setLocals)
 
 function getServerIPs() {
-  const interfaces = os.networkInterfaces();
-  const addresses = [];
+  const interfaces = os.networkInterfaces()
+  const addresses = []
 
   for (const [name, entries] of Object.entries(interfaces)) {
     for (const entry of entries) {
@@ -45,12 +44,12 @@ function getServerIPs() {
           interface: name,
           family: entry.family,
           address: entry.address
-        });
+        })
       }
     }
   }
 
-  return addresses;
+  return addresses
 }
 
 app.use(setFMessageM("notice", "Dette nettstedet er ikke ferdig ennå. Kom tilbake senere."))
@@ -73,9 +72,6 @@ Promise.all([
         renderErrorPage(res, 404, "No page found.")
     })
     app.listen(PORT, () => {
-        
-        const count = execSync("git rev-list --count HEAD").toString().trim();
-        console.log(`Commit: ${count}`)
         console.log(`Server is running on port ${PORT}`)
         console.log(`Server IPs: `, getServerIPs())
 
