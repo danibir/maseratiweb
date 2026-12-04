@@ -30,6 +30,7 @@ app.use(morgan('dev'))
 app.use(cookieParser())
 app.use(setLocals)
 
+app.use(setFMessageM("notice", "Dette nettstedet er ikke ferdig ennå. Kom tilbake senere."))
 //routers
 Promise.all([
     db.mainDb.asPromise(),

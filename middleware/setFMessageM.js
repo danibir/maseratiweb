@@ -1,7 +1,7 @@
 const setFMessage = require('../handlers/setFMessage')
 
-const setFMessageM = (type, message) => (req, res, next) => {
-    setFMessage(res, type, message)
+const setFMessageM = (type, message, keep=false) => (req, res, next) => {
+    setFMessage(req, res, type, message, keep)
     next()
 }
 

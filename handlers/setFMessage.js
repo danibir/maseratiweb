@@ -1,11 +1,13 @@
 const flash = require('../utils/flash')
 
-const setFMessage = (res, type, message) => {
-    const fMessage = {
-        message: message,
-        type, type
+const setFMessage = (req, res, type, message, keep=false) => {
+    if (keep) {
+        flash.addFlashCookie(req, res, message, type)
+        if (!Array.isArray(res.locals.fMessages))
+            res.locals.fMessages = []
+    } else {
+        res.locals.fMessages.push({ message, type })
     }
-    res.locals.fMessage = fMessage
 }
 
 module.exports = setFMessage
