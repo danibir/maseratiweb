@@ -9,7 +9,6 @@ const env = require("dotenv")
 env.config()
 
 const PORT = process.env.PORT || 3000
-const TAG = process.env.TAG || "No .env"
 
 const router_main = require('./routers/rou-main')
 
@@ -32,7 +31,6 @@ app.use(cookieParser())
 app.use(setLocals)
 
 app.use(setFMessageM("notice", "Dette nettstedet er ikke ferdig ennå. Kom tilbake senere."))
-app.use(setFMessageM("", `${TAG}`))
 //routers
 Promise.all([
     db.mainDb.asPromise(),
