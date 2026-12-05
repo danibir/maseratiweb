@@ -64,7 +64,7 @@
     font-family: "nexa-text";
 }
 
-h1 h2 h3 h4 h5 h6 {
+h1, h2, h3, h4, h5, h6 {
     font-family: "nexa";
 }
 body {
@@ -74,7 +74,7 @@ body {
     flex-direction: column;
     min-height: 100dvh;
 }
-a {
+.noa {
     text-decoration: none;
     color: black;
 }
@@ -87,7 +87,7 @@ nav {
     margin-right: 16vw;
 }
 nav a {
-    margin: 32px;
+    margin: 1vw;
 }
 footer {
     display: flex;
@@ -118,13 +118,23 @@ footer {
 }
 .bodyseg {
     background-color: white;
-    padding: 60px;
+    padding: 30px;
     margin: 7px;
     text-align: center;
     border-radius: 12px;
 }
+.bodywide {
+    width: 40vw;
+}
+.loginform {
+    width: 20vw;
+}
 .textblocksmall {
-    width: 500px;
+    width: 470px;
+    padding: 15px;
+}
+.image {
+    border-radius: 10px;
 }
 
 .fmessage {
@@ -141,4 +151,8 @@ footer {
 .fmessage_notice {
     background-color: rgb(255, 254, 182);
     border-color: rgb(236, 234, 168);
+}
+.fmessage_success {
+    background-color: rgb(188, 255, 182);
+    border-color: rgb(168, 236, 168);
 }

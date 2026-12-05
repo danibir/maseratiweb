@@ -12,6 +12,7 @@ env.config()
 const PORT = process.env.PORT || 3000
 
 const router_main = require('./routers/rou-main')
+const router_user = require('./routers/rou-user')
 
 const db = require('./handlers/connectDb')
 const renderErrorPage = require('./handlers/renderErrorPage')
@@ -25,7 +26,7 @@ const app = express()
 
 app.set('view engine', 'ejs')
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static("public"))
 app.use(express.urlencoded({ extended: true }))
 if ((process.env.DEBUG || 0) == 1)
     app.use(morgan('dev'))
@@ -35,7 +36,6 @@ app.use(setLocals)
 function getServerIPs() {
   const interfaces = os.networkInterfaces()
   const addresses = []
-
   for (const [name, entries] of Object.entries(interfaces)) {
     for (const entry of entries) {
       if (!entry.internal) {
@@ -43,11 +43,7 @@ function getServerIPs() {
           interface: name,
           family: entry.family,
           address: entry.address
-        })
-      }
-    }
-  }
-
+        })}}}
   return addresses
 }
 
@@ -67,6 +63,7 @@ Promise.all([
 })
 .finally(()=>{
     app.use('/', router_main)
+    app.use('/user/', router_user)
     app.use((req, res) => {
         renderErrorPage(res, 404, "No page found.")
     })

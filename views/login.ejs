@@ -1,0 +1,17 @@
+<%- include('./partials/head') %>
+<br>
+<div class="bodyseg bodywide center flexcol">
+    <h1>Logg inn</h1>
+    <form action="/user/login" method="post" class="loginform flexcol">
+        <label for="username">Brukernavn:</label>
+        <input type="text" name="username" id="username" placeholder="Brukernavn...">
+        <br>
+        <label for="password">Passord:</label>
+        <input type="password" name="password" id="password" placeholder="Passord...">
+        <br>
+        <button>Logg inn!</button>
+    </form>
+    <p>Ingen bruker? <a href="">Bli et medlem!</a></p> 
+</div>
+<br>
+<%- include('./partials/foot') %>
