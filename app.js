@@ -13,10 +13,12 @@ const PORT = process.env.PORT || 3000
 
 const router_main = require('./routers/rou-main')
 const router_user = require('./routers/rou-user')
+const router_events = require('./routers/rou-events')
 
 const db = require('./handlers/connectDb')
 const renderErrorPage = require('./handlers/renderErrorPage')
 
+const auth = require('./middleware/auth')
 const setLocals = require('./middleware/setLocals')
 const dbSetStatus = require('./middleware/dbSetStatus')
 const setFMessageM = require('./middleware/setFMessageM')
@@ -62,8 +64,11 @@ Promise.all([
     console.log(`Database connection failure. Error: ${err}`)
 })
 .finally(()=>{
+    app.use(auth.authenticate)
+
     app.use('/', router_main)
     app.use('/user/', router_user)
+    app.use('/events/', router_events)
     app.use((req, res) => {
         renderErrorPage(res, 404, "No page found.")
     })

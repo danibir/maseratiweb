@@ -1,0 +1,26 @@
+<%- include('./partials/head') %>
+<br>
+<div class="bodyseg flexrow">
+    <div class="textblocksmall flexcol">
+        <h1><%= profile.username %></h1>
+        <% if (profile.isAdmin) { %>
+            Administrator
+        <% } else { %>
+            Medlem
+        <% } %>
+        <br>
+        <br>
+        <% if (user && profile._id.equals(user._id)) { %>
+            <div class="flexrow center">
+                <button>
+                    Bytt password
+                </button>
+                <button>
+                    Logg ut
+                </button>
+            </div>
+        <% } %>
+    </div>
+</div>
+<br>
+<%- include('./partials/foot') %>

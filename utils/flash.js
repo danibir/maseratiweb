@@ -35,10 +35,8 @@ function readFlash(req) {
 function getFlash(req, res) {
     const data = readFlash(req)
     if (req.cookies?.flash) {
-        res.clearCookie("flash", {
-        sameSite: "strict",
-        path: "/"
-    });
+        console.log('clearcookie')
+        res.clearCookie("flash")
   }
     return data
 }
